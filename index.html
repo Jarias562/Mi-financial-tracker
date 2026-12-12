@@ -15,12 +15,12 @@
   </div>
 </header>
 <main>
-  <section class="toolbar panel">
+  <section class="toolbar panel view-section" data-view="movimientos">
     <div><label for="periodMode">Ver mis finanzas</label><select id="periodMode"><option value="quincena">Esta quincena</option><option value="mes">Este mes</option><option value="todo">Todo el historial</option></select></div>
     <div><label for="periodDate">Periodo de referencia</label><input id="periodDate" type="date"></div>
     <p class="privacy-note">🔒 Tus registros se guardan en este navegador.</p>
   </section>
-  <section class="summary-grid">
+  <section class="summary-grid view-section" data-view="inicio">
     <article class="summary-card income-card"><span>↗ Ingresos</span><strong id="incomeTotal">$0.00</strong><small>Dinero recibido</small></article>
     <article class="summary-card expense-card"><span>↘ Gastos pagados</span><strong id="expenseTotal">$0.00</strong><small>Salidas registradas</small></article>
     <article class="summary-card pending-card"><span>◷ Por pagar</span><strong id="pendingTotal">$0.00</strong><small>Compromisos pendientes</small></article>
