@@ -29,3 +29,43 @@
 #expenseTable tr td .status.pending { color: #895e13 !important; }
 #expenseTable tr td button.edit { color: #146345 !important; }
 #expenseTable tr td button.delete { color: #9b3c32 !important; }
+
+/* Cash Money: refreshed, mobile-first friendly experience */
+[hidden]{display:none!important}
+body{padding-bottom:92px;background:#f3f7f4}
+.hero{min-height:190px;padding-top:22px;padding-bottom:24px}
+.hero .tagline{margin-bottom:14px}
+main{max-width:940px;margin:18px auto}
+.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.summary-card{padding:16px;border-radius:20px}
+.summary-card strong{font-size:clamp(22px,5vw,30px)}
+.home-quick{border:0;box-shadow:0 12px 34px #183d2c0b;padding:20px}
+.home-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.home-actions .btn{min-height:58px;border-radius:16px;font-size:15px}
+.home-income{background:#16835d;color:#fff}
+.home-expense{background:#b83c3c;color:#fff}
+.home-insight{margin:18px 0;padding:20px;border-radius:18px;background:linear-gradient(130deg,#123b35,#1b654c);color:white;display:grid;gap:4px}
+.home-insight span,.home-insight small{color:#c9e4d5;font-size:12px}
+.home-insight strong{font-size:clamp(28px,7vw,38px);font-weight:850;letter-spacing:-.04em}
+.home-quick h3{font-size:16px;margin:18px 0 8px}
+.recent-list{display:grid;gap:4px}
+.recent-row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid #edf1ee}
+.recent-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.recent-dot.green{background:#16804a}.recent-dot.red{background:#c62828}
+.recent-title{display:grid;gap:2px;flex:1;min-width:0}
+.recent-title b{overflow-wrap:anywhere}
+.recent-title small{font-size:11px;color:var(--muted)}
+.money-in{color:#16804a}.money-out{color:#c62828}
+.bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce7e1;box-shadow:0 -8px 24px #102a3210}
+.nav-item{border:0;background:transparent;color:#718087;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 4px;border-radius:12px;font-size:22px;font-weight:800}
+.nav-item span{font-size:11px;font-weight:750}
+.nav-item.active{background:#e7f5ee;color:#16835d}
+.view-section{animation:fadeIn .16s ease}
+@keyframes fadeIn{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+.panel{border-radius:20px}
+.add-trigger{border-radius:15px;min-height:54px}
+.entry-dialog{border-radius:22px}
+#incomeTable td{color:#16804a!important}
+#expenseTable td{color:#c62828!important}
+@media(min-width:760px){.summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 32px));border:1px solid #dce7e1;border-radius:18px 18px 0 0}}
+@media(max-width:520px){main{padding:0 12px}.panel{padding:17px;margin-bottom:14px}.hero{padding-left:18px;padding-right:18px}.header-actions .btn{font-size:12px;padding:10px 12px}.summary-card small{line-height:1.35}.home-actions{gap:9px}.home-actions .btn{padding:12px 9px;font-size:13px}}
