@@ -8,8 +8,8 @@ const monthKey=(date=today())=>String(date||today()).slice(0,7);
 const makeId=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():"cm-"+Date.now()+"-"+Math.random().toString(36).slice(2,9);
 data.recurring.forEach(x=>{if(!x.id)x.id=makeId();if(!Array.isArray(x.paidPeriods))x.paidPeriods=[]});
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));render()};
-window.openEntryDialog=function openEntryDialog(id){const d=$(id);if(!d)return;if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");d.querySelectorAll('input[type="date"]').forEach(f=>f.value=today())}
-window.closeEntryDialog=function closeEntryDialog(id){const d=$(id);if(!d)return;if(typeof d.close==="function")d.close();else d.removeAttribute("open")}
+window.openEntryDialog=function openEntryDialog(id){const d=$(id);if(!d)return;try{if(typeof d.showModal==="function"&&!d.open){d.showModal();}}catch(err){d.setAttribute("open","");d.classList.add("manual-open");}if(!d.open){d.setAttribute("open","");d.classList.add("manual-open");}d.querySelectorAll('input[type="date"]').forEach(f=>f.value=today());};
+window.closeEntryDialog=function closeEntryDialog(id){const d=$(id);if(!d)return;try{if(typeof d.close==="function"&&d.open)d.close();else d.removeAttribute("open");}catch(err){d.removeAttribute("open");}d.classList.remove("manual-open");};
 function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
 function withinPeriod(date){const mode=$("periodMode").value,ref=$("periodDate").value||today();if(mode==="todo")return true;if(!date)return true;const d=new Date(date+"T12:00:00"),r=new Date(ref+"T12:00:00");if(Number.isNaN(d.getTime()))return true;if(mode==="mes")return d.getFullYear()===r.getFullYear()&&d.getMonth()===r.getMonth();const half=r.getDate()<=15?1:2;return d.getFullYear()===r.getFullYear()&&d.getMonth()===r.getMonth()&&(half===1?d.getDate()<=15:d.getDate()>=16)}
 function expenseDateForPeriod(x){return x.paid?(x.paidDate||x.date||x.due):(x.due||x.date||x.paidDate)}
