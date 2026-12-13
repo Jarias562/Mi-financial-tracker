@@ -71,7 +71,7 @@ document.getElementById("shareBtn").addEventListener("click",async()=>{
  catch(e){if(e.name!=="AbortError")prompt("Copia este enlace y compártelo:",appUrl);}
 });
 if("serviceWorker"in navigator)addEventListener("load",async()=>{
- try{const reg=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});await reg.update();}catch(e){console.log("La app funcionará en modo web si no se puede actualizar sin conexión.");}
+ try{const reg=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});await reg.update();if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!sessionStorage.getItem("cm-reloaded-v24")){sessionStorage.setItem("cm-reloaded-v24","1");location.reload()}})}catch(e){console.log("La app funcionará en modo web si no se puede actualizar sin conexión.")}
 });
 </script>
 </body></html>
