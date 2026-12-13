@@ -69,3 +69,7 @@ main{max-width:940px;margin:18px auto}
 #expenseTable td{color:#c62828!important}
 @media(min-width:760px){.summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 32px));border:1px solid #dce7e1;border-radius:18px 18px 0 0}}
 @media(max-width:520px){main{padding:0 12px}.panel{padding:17px;margin-bottom:14px}.hero{padding-left:18px;padding-right:18px}.header-actions .btn{font-size:12px;padding:10px 12px}.summary-card small{line-height:1.35}.home-actions{gap:9px}.home-actions .btn{padding:12px 9px;font-size:13px}}
+
+/* Fallback modal mode for Android installed PWAs */
+.entry-dialog.manual-open{display:block;position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:1001;width:min(560px,calc(100vw - 28px));max-height:85dvh;overflow:auto;margin:0;border:0;border-radius:20px;padding:22px;background:#fff;color:var(--ink);box-shadow:0 22px 70px #071d1c88}
+.entry-dialog.manual-open::backdrop{background:rgba(8,25,29,.65)}
