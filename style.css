@@ -73,3 +73,9 @@ main{max-width:940px;margin:18px auto}
 /* Fallback modal mode for Android installed PWAs */
 .entry-dialog.manual-open{display:block;position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:1001;width:min(560px,calc(100vw - 28px));max-height:85dvh;overflow:auto;margin:0;border:0;border-radius:20px;padding:22px;background:#fff;color:var(--ink);box-shadow:0 22px 70px #071d1c88}
 .entry-dialog.manual-open::backdrop{background:rgba(8,25,29,.65)}
+
+/* Inline entry editor replaces native dialog on Android standalone */
+.entry-dialog.inline-entry{display:block;position:relative;width:100%;max-width:none;max-height:none;overflow:visible;margin:16px 0;padding:18px;border:1px solid #dce8e0;border-radius:20px;background:#fff;box-shadow:0 12px 32px #102a3212}
+.entry-dialog.inline-entry[hidden]{display:none!important}
+.entry-dialog.inline-entry-open{animation:fadeIn .18s ease}
+.entry-dialog.inline-entry .dialog-heading{position:sticky;top:0;background:#fff;padding:4px 0 12px;z-index:2}
