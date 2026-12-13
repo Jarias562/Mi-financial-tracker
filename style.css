@@ -93,3 +93,7 @@ main{max-width:940px;margin:18px auto}
 #incomeAmount{color:#16804a;font-weight:700}
 #expenseForm label:has(#expenseAmount){color:#c62828}
 #expenseAmount{color:#c62828;font-weight:700}
+
+/* Reportes personales: barras claras, sobrias y listas para impresión */
+#reporte .privacy-note{margin:12px 0 0;color:#718087;font-size:12px}
+#exportReportBtn{background:#e5bd65;color:#27342f}
