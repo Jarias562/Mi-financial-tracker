@@ -87,3 +87,9 @@ main{max-width:940px;margin:18px auto}
 #dialog-expenseForm #expenseAmount{border-color:#c62828;color:#c62828;background:#fff6f5}
 #dialog-incomeForm #incomeAmount:focus{outline:2px solid #16804a33;outline-offset:1px}
 #dialog-expenseForm #expenseAmount:focus{outline:2px solid #c6282833;outline-offset:1px}
+
+/* Identificación visual discreta de montos en los formularios */
+#incomeForm label:has(#incomeAmount){color:#16804a}
+#incomeAmount{color:#16804a;font-weight:700}
+#expenseForm label:has(#expenseAmount){color:#c62828}
+#expenseAmount{color:#c62828;font-weight:700}
