@@ -79,3 +79,11 @@ main{max-width:940px;margin:18px auto}
 .entry-dialog.inline-entry[hidden]{display:none!important}
 .entry-dialog.inline-entry-open{animation:fadeIn .18s ease}
 .entry-dialog.inline-entry .dialog-heading{position:sticky;top:0;background:#fff;padding:4px 0 12px;z-index:2}
+
+/* Ayuda visual discreta en los campos de captura */
+#dialog-incomeForm label:has(#incomeAmount){color:#16804a!important}
+#dialog-incomeForm #incomeAmount{border-color:#16804a;color:#16804a;background:#f3fbf6}
+#dialog-expenseForm label:has(#expenseAmount){color:#c62828!important}
+#dialog-expenseForm #expenseAmount{border-color:#c62828;color:#c62828;background:#fff6f5}
+#dialog-incomeForm #incomeAmount:focus{outline:2px solid #16804a33;outline-offset:1px}
+#dialog-expenseForm #expenseAmount:focus{outline:2px solid #c6282833;outline-offset:1px}
