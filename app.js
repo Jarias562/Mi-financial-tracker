@@ -59,6 +59,8 @@ function reportCategory(x){
  if(/despensa|supermerc|super\b|mercado|abarrote|comida|alimento/.test(text))return "Despensa";
  if(/dulce|antoj|botana|snack|chucher|refresco|caf[eé]|pizza/.test(text))return "Chucherías";
  if(/ropa|zapato|cosm[eé]tic|corte|barber|gimnas|personal/.test(text))return "Gastos personales";
+ if(/tarjeta|cr[eé]dito|d[eé]bito/.test(text))return "Tarjeta crédito/débito";
+ if(/pr[eé]stamo|prestam|financiamiento|deuda/.test(text))return "Préstamos";
  return cat==="Pago"||cat==="Abono"||cat==="Transferencia"||cat==="Compra / gasto"||cat==="Otro"||!cat?"Sin clasificar":cat;
 }
 function buildExpenseReport(){
