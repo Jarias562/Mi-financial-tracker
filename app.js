@@ -50,9 +50,20 @@ $("periodDate").value=today();$("incomeDate").value=today();$("expenseDate").val
 
 function switchView(view){document.querySelectorAll(".view-section").forEach(el=>el.hidden=el.dataset.view!==view);document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));switchView("inicio");
 
+function reportCategory(x){
+ const cat=String(x.category||x.type||"").trim();
+ if(["Despensa","Servicios","Auto","Chucherías","Gastos personales"].includes(cat))return cat;
+ const text=(String(x.concept||"")+" "+String(x.note||"")).toLowerCase();
+ if(/agua|luz|electric|cfe|internet|tel[eé]fono|celular|gas\s*(natural|lp|doméstico)|recibo|servicio/.test(text))return "Servicios";
+ if(/gasolina|combustible|auto|carro|coche|llanta|taller|mec[aá]nic|estacionamiento|caseta|seguro.*(auto|carro)/.test(text))return "Auto";
+ if(/despensa|supermerc|super\b|mercado|abarrote|comida|alimento/.test(text))return "Despensa";
+ if(/dulce|antoj|botana|snack|chucher|refresco|caf[eé]|pizza/.test(text))return "Chucherías";
+ if(/ropa|zapato|cosm[eé]tic|corte|barber|gimnas|personal/.test(text))return "Gastos personales";
+ return cat==="Pago"||cat==="Abono"||cat==="Transferencia"||cat==="Compra / gasto"||cat==="Otro"||!cat?"Sin clasificar":cat;
+}
 function buildExpenseReport(){
  const mode=$("periodMode").value,ref=$("periodDate").value||today();
- const expenses=data.expenses.filter(x=>withinPeriod(expenseDateForPeriod(x)));
+ const expenses=data.expenses.filter(x=>withinPeriod(expenseDateForPeriod(x))).map(x=>({...x,category:reportCategory(x)}));
  const incomes=filtered(data.income,"date");
  const total=expenses.reduce((sum,x)=>sum+Number(x.amount||0),0);
  const incomeTotal=incomes.reduce((sum,x)=>sum+Number(x.amount||0),0);
