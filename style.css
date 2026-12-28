@@ -97,3 +97,6 @@ main{max-width:940px;margin:18px auto}
 /* Reportes personales: barras claras, sobrias y listas para impresión */
 #reporte .privacy-note{margin:12px 0 0;color:#718087;font-size:12px}
 #exportReportBtn{background:#e5bd65;color:#27342f}
+
+.danger-clear{background:#fae9e6;color:#9b3029;border:1px solid #efc9c4}
+.danger-clear:active{background:#f5d8d4}
