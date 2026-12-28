@@ -46,6 +46,22 @@ $("periodMode").addEventListener("change",render);$("periodDate").addEventListen
 document.querySelectorAll(".form-disclosure").forEach(details=>details.addEventListener("toggle",()=>{if(!details.open)return;const dateFields=details.querySelectorAll('input[type="date"]');dateFields.forEach(field=>{field.value=today()})}));
 function exportBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");const url=URL.createObjectURL(blob);a.href=url;a.download="cash-money-respaldo.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $("exportBtn").onclick=exportBackup;$("exportBtnBottom").onclick=exportBackup;
+function clearAllRecords(){
+ const counts={income:data.income.length,expenses:data.expenses.length,recurring:data.recurring.length,allocations:data.allocations.length,goals:data.goals.length};
+ const total=Object.values(counts).reduce((a,b)=>a+b,0);
+ if(!total){alert("No hay registros para eliminar.");return}
+ const summary="Se eliminarán permanentemente de este teléfono:\n• "+counts.income+" ingresos\n• "+counts.expenses+" gastos y pagos\n• "+counts.recurring+" pagos recurrentes\n• "+counts.allocations+" apartados\n• "+counts.goals+" metas de ahorro\n\nPrimero se descargará un respaldo JSON. Esta acción no se puede deshacer.";
+ if(!confirm(summary+"\n\n¿Deseas continuar?"))return;
+ exportBackup();
+ const typed=prompt("Para confirmar la eliminación escribe exactamente: BORRAR TODO");
+ if(typed!=="BORRAR TODO"){alert("No se eliminó nada. Tus registros siguen intactos.");return}
+ data={income:[],expenses:[],recurring:[],allocations:[],goals:[]};
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
+ alert("Se eliminaron los registros de Cash Money. Se descargó un respaldo JSON antes de borrarlos.");
+}
+$("clearAllBtn").addEventListener("click",clearAllRecords);
+
 $("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const incoming=JSON.parse(r.result);if(!incoming||!Array.isArray(incoming.income)||!Array.isArray(incoming.expenses))throw new Error("Formato incorrecto");if(!confirm("Importar este respaldo reemplazará los datos actuales de esta aplicación. ¿Continuar?"))return;data={...defaults,...incoming};for(const k of Object.keys(defaults))if(!Array.isArray(data[k]))data[k]=[];data.recurring.forEach(x=>{if(!x.id)x.id=makeId();if(!Array.isArray(x.paidPeriods))x.paidPeriods=[]});save();alert("Respaldo restaurado correctamente.")}catch{alert("El archivo no es válido o no es un respaldo compatible.")}finally{e.target.value=""}};r.readAsText(f)};
 $("periodDate").value=today();$("incomeDate").value=today();$("expenseDate").value=today();$("expenseDue").value=today();$("allocationDate").value=today();render();
 
