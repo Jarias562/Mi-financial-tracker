@@ -50,15 +50,12 @@ function clearAllRecords(){
  const counts={income:data.income.length,expenses:data.expenses.length,recurring:data.recurring.length,allocations:data.allocations.length,goals:data.goals.length};
  const total=Object.values(counts).reduce((a,b)=>a+b,0);
  if(!total){alert("No hay registros para eliminar.");return}
- const summary="Se eliminarán permanentemente de este teléfono:\n• "+counts.income+" ingresos\n• "+counts.expenses+" gastos y pagos\n• "+counts.recurring+" pagos recurrentes\n• "+counts.allocations+" apartados\n• "+counts.goals+" metas de ahorro\n\nPrimero se descargará un respaldo JSON. Esta acción no se puede deshacer.";
- if(!confirm(summary+"\n\n¿Deseas continuar?"))return;
- exportBackup();
- const typed=prompt("Para confirmar la eliminación escribe exactamente: BORRAR TODO");
- if(typed!=="BORRAR TODO"){alert("No se eliminó nada. Tus registros siguen intactos.");return}
+ const warning="¿Estás seguro de que deseas continuar?\n\nSe eliminarán permanentemente todos los datos de Cash Money de este teléfono:\n• "+counts.income+" ingresos\n• "+counts.expenses+" gastos y pagos\n• "+counts.recurring+" pagos recurrentes\n• "+counts.allocations+" apartados\n• "+counts.goals+" metas de ahorro\n\nADVERTENCIA: Una vez eliminados, no habrá forma de recuperar estos datos. Esta acción no se puede deshacer.";
+ if(!confirm(warning))return;
  data={income:[],expenses:[],recurring:[],allocations:[],goals:[]};
  localStorage.setItem(KEY,JSON.stringify(data));
  render();
- alert("Se eliminaron los registros de Cash Money. Se descargó un respaldo JSON antes de borrarlos.");
+ alert("Todos los datos se eliminaron correctamente.");
 }
 $("clearAllBtn").addEventListener("click",clearAllRecords);
 
